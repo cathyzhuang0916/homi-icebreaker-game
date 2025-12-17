@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>破冰游戏 Bingo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .instructions {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .cell {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 120px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cell.done {
+      background: #ffd6e8;
+    }
+    .question {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .name-input {
+      width: 100%;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>破冰游戏 Bingo</h1>
+
+    <div class="instructions">
+      <p><strong>玩法说明：</strong></p>
+      <ol>
+        <li>扫码进入网页，每人完成一张 Bingo 表。</li>
+        <li>找到符合格子描述的人，在格子里写下对方名字。</li>
+        <li><strong>名字不可重复</strong>（同一个名字只能用一次）。</li>
+        <li>填写完成后，该格子会自动变成粉色。</li>
+      </ol>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="footer">适用于团队破冰 / 培训 / All Hands 活动</div>
+  </div>
+
+  <script>
+    const questions = [
+      "找一个和你穿同颜色衣服的异性",
+      "会演奏 2 种以上乐器",
+      "去过 4 个以上国家",
+      "你觉得很漂亮/帅气的异性",
+      "早上 5 点前起过床的人",
+      "会三种语言",
+      "最近一年换过工作的人",
+      "养宠物的人",
+      "今天喝了咖啡的人",
+      "爱运动的人",
+      "会做饭的人",
+      "看过 100 部以上电影",
+      "玩过乐队的人",
+      "有兄弟姐妹超过 2 个",
+      "去过演唱会的人",
+      "喜欢爬山的人",
+      "会游泳的人",
+      "最近半年旅行过",
+      "喜欢甜食的人",
+      "用 iPhone 手机的人"
+    ];
+
+    const grid = document.getElementById('grid');
+    const usedNames = new Set();
+
+    questions.forEach((q, index) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+
+      const question = document.createElement('div');
+      question.className = 'question';
+      question.textContent = q;
+
+      const input = document.createElement('input');
+      input.className = 'name-input';
+      input.placeholder = '填写名字';
+
+      input.addEventListener('change', () => {
+        const name = input.value.trim();
+
+        // 如果清空名字
+        if (!name) {
+          cell.classList.remove('done');
+          return;
+        }
+
+        // 名字重复校验
+        if (usedNames.has(name)) {
+          alert('这个名字已经被使用过啦，请换一个 😊');
+          input.value = '';
+          return;
+        }
+
+        // 记录名字
+        usedNames.add(name);
+        cell.classList.add('done');
+      });
+
+      cell.appendChild(question);
+      cell.appendChild(input);
+      grid.appendChild(cell);
+    });
+  </script>
+</body>
+</html>
